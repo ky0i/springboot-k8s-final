@@ -23,10 +23,9 @@ pipeline {
             steps {
                 script {
                     sh '''
-                    FILE=$(ls target/*.jar | head -n 1)
-                    FILENAME=$(basename "$FILE")
-                    curl -v -u admin:admin123 --upload-file "$FILE" \
-                      "http://${NEXUS_URL}/repository/${NEXUS_REPOSITORY}/com/example/demo/1.0.0/${FILENAME}"
+                    FILE=$(ls target/*.jar | grep -v original | head -n 1)
+                    curl --fail -v -u admin:admin123 --upload-file "$FILE" \
+                      "http://${NEXUS_URL}/repository/${NEXUS_REPOSITORY}/com/example/demo/1.0.0/demo-1.0.0.jar"
                     '''
                 }
             }
